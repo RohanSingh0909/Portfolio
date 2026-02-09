@@ -1,0 +1,32 @@
+.about-section {
+    position: relative;
+    padding: var(--spacing-xl) 0;
+}
+
+.narrative {
+    max-width: 800px;
+    border-left: 1px solid var(--glass-border);
+    /* Vertical anchor line */
+    padding-left: var(--spacing-lg);
+}
+
+.narrative p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-secondary);
+    font-weight: 300;
+    text-align: left;
+    /* Ensure clean left alignment */
+    max-width: 100%;
+}
+
+/* Removed the drop-cap ::first-letter style to fix the alignment issue */
+
+.highlight {
+    color: var(--text-primary);
+    font-weight: 500;
+    border-bottom: 1px solid rgba(212, 163, 115, 0.3);
+    /* Subtle underline */
+    padding-bottom: 2px;
+}

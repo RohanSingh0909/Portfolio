@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+    /* Dynamic Palette: Driven by JS Scroll */
+    --bg-sky: #87CEEB;
+    /* Start: Morning Blue */
+    --bg-ground: #fff7ed;
+    /* Warm paper/cream */
+
+    /* Text - Will adapt via classes */
+    --text-primary: #2d2a26;
+    /* Soft charcoal */
+    --text-secondary: #57534e;
+    /* Warm stone gray */
+    --text-tertiary: #78716c;
+
+    /* Accents */
+    --brand-core: #ea580c;
+    /* Terracotta/Orange (Warmth) */
+    --brand-muted: #fdba74;
+    /* Soft Peach */
+    --accent-green: #84cc16;
+    /* Fresh Grass */
+    --accent-blue: #38bdf8;
+    /* Sky Highlight */
+
+    /* UI Surface */
+    --surface-card: rgba(255, 255, 255, 0.85);
+    /* Frosted white */
+    --surface-shadow: rgba(68, 64, 60, 0.1);
+    /* Warm shadow */
+    --surface-border: rgba(255, 255, 255, 0.6);
+
+    /* Day/Night Transition Tokens */
+    --sun-pos-y: 10%;
+    --sun-color: #fef08a;
+    /* Morning Sun */
+    --moon-opacity: 0;
+    --star-opacity: 0;
+    --overlay-dark: rgba(0, 0, 0, 0);
+
+    /* Typography */
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Spacing & Layout */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+    --spacing-xxl: 10rem;
+    /* Added for section spacing */
+
+    --radius-sm: 12px;
+    --radius-md: 24px;
+    --radius-lg: 32px;
+
+    --max-width: 1200px;
+    --nav-height: 80px;
+
+    /* Animation */
+    --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + 2rem);
+    /* Offset anchor links by navbar height + spacing */
+}
+
+body {
+    background-color: var(--bg-sky);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Night Mode Overrides (Applied dynamically) */
+body.night-mode {
+    --text-primary: #f5f5f4;
+    --text-secondary: #d6d3d1;
+    --text-tertiary: #a8a29e;
+    --surface-card: rgba(23, 23, 23, 0.7);
+    --surface-shadow: rgba(0, 0, 0, 0.3);
+    --surface-border: rgba(255, 255, 255, 0.1);
+    --bg-ground: #1c1917;
+    /* Dark ground */
+}
+
+/* Overlay for darkening the world */
+.world-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--overlay-dark);
+    pointer-events: none;
+    z-index: 1;
+    transition: background 0.1s linear;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(5%, 5%);
+    }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.3s var(--ease-flow);
+}
+
+button {
+    font-family: var(--font-display);
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+}
+
+/* Utilities */
+.container {
+    width: 90%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.section {
+    padding: var(--spacing-xl) 0;
+    position: relative;
+}
+
+/* Cozy Card Utility */
+.glass-panel {
+    background: var(--surface-card);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid var(--surface-border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 32px var(--surface-shadow);
+}
+
+.text-gradient {
+    color: var(--brand-core);
+    /* Simplified for warmth */
+}
+
+.btn {
+    padding: 16px 32px;
+    border-radius: 20px;
+    /* Slight squircle */
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.4s var(--ease-bounce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: var(--brand-core);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(234, 88, 12, 0.4);
+    background: #f97316;
+}
+
+.btn-outline {
+    border: 2px solid var(--text-tertiary);
+    color: var(--text-secondary);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    border-color: var(--brand-core);
+    color: var(--brand-core);
+    background: rgba(234, 88, 12, 0.05);
+    transform: translateY(-2px);
+}

@@ -1,0 +1,42 @@
+.contact-section {
+    text-align: center;
+    padding: 120px 0;
+    border-top: 1px solid var(--glass-border);
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.3));
+}
+
+.contact-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.contact-message {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto var(--spacing-xl);
+    font-weight: 300;
+}
+
+.contact-btn {
+    font-size: 1.1rem;
+    padding: 18px 48px;
+    background: var(--brand-core);
+    /* Use orange for high visibility */
+    color: #fff;
+    /* Ensure white text */
+    font-weight: 700;
+    border-radius: 100px;
+    box-shadow: 0 4px 15px rgba(234, 88, 12, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-btn:hover {
+    background: #fff;
+    color: var(--brand-core);
+    /* Text turns orange on white bg */
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(234, 88, 12, 0.3);
+}

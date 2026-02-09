@@ -1,0 +1,340 @@
+.day-night-scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* --- Sun & Moon --- */
+.sun-moon-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.sun {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: #fef08a;
+    /* Morning Sun */
+    border-radius: 50%;
+    top: var(--sun-pos-y);
+    right: 20%;
+    box-shadow: 0 0 100px rgba(253, 224, 71, 0.6);
+    transition: top 0.1s linear;
+}
+
+.moon {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: #f8fafc;
+    /* Cool White */
+    border-radius: 50%;
+    top: 15%;
+    left: 15%;
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+    transition: opacity 0.5s ease;
+}
+
+/* Crater detail */
+.moon::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 25%;
+    width: 20px;
+    height: 20px;
+    background: #e2e8f0;
+    border-radius: 50%;
+    opacity: 0.5;
+    box-shadow: 30px 10px 0 -5px #e2e8f0;
+}
+
+/* --- Stars --- */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.5s ease;
+}
+
+.star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 4s infinite alternate;
+}
+
+.s1 {
+    top: 10%;
+    right: 30%;
+    width: 3px;
+    height: 3px;
+    animation-delay: 0s;
+}
+
+.s2 {
+    top: 20%;
+    left: 40%;
+    width: 2px;
+    height: 2px;
+    animation-delay: 1s;
+}
+
+.s3 {
+    top: 15%;
+    left: 10%;
+    width: 3px;
+    height: 3px;
+    animation-delay: 2s;
+}
+
+.s4 {
+    top: 30%;
+    right: 10%;
+    width: 2px;
+    height: 2px;
+    animation-delay: 0.5s;
+}
+
+.s5 {
+    top: 5%;
+    left: 50%;
+    width: 2px;
+    height: 2px;
+    animation-delay: 1.5s;
+}
+
+.s6 {
+    top: 25%;
+    right: 50%;
+    width: 3px;
+    height: 3px;
+    animation-delay: 2.5s;
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* --- Fireflies --- */
+.fireflies {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 40%;
+    transition: opacity 0.5s ease;
+}
+
+.firefly {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #a3e635;
+    /* Yellow-Green */
+    border-radius: 50%;
+    box-shadow: 0 0 10px #a3e635;
+    animation: fireflyFloat 10s infinite linear;
+}
+
+.f1 {
+    bottom: 10%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.f2 {
+    bottom: 30%;
+    right: 20%;
+    animation-delay: 2s;
+}
+
+.f3 {
+    bottom: 15%;
+    left: 60%;
+    animation-delay: 5s;
+}
+
+@keyframes fireflyFloat {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(20px, -40px);
+        opacity: 0;
+    }
+}
+
+/* --- Landscape Silhouette --- */
+.landscape {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 30vh;
+    transition: transform 0.1s linear;
+}
+
+.mountain-range {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23a8a29e' fill-opacity='0.4' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+}
+
+/* --- Clouds (Day Only) --- */
+.clouds-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.5s ease;
+}
+
+.cloud {
+    background: #fff;
+    border-radius: 50px;
+    position: absolute;
+    opacity: 0.8;
+    filter: blur(8px);
+    animation: drift 60s linear infinite;
+}
+
+.c1 {
+    width: 200px;
+    height: 60px;
+    top: 15%;
+    left: -10%;
+    animation-duration: 45s;
+}
+
+.c2 {
+    width: 140px;
+    height: 50px;
+    top: 25%;
+    left: -20%;
+    animation-duration: 55s;
+    animation-delay: 5s;
+}
+
+.c3 {
+    width: 180px;
+    height: 70px;
+    top: 10%;
+    left: -15%;
+    animation-duration: 65s;
+    animation-delay: 10s;
+}
+
+@keyframes drift {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(120vw);
+    }
+}
+
+/* --- Constellations (Night Only) --- */
+.constellation {
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 200px;
+    height: 100px;
+    opacity: 0.8;
+    transform: rotate(-15deg);
+}
+
+.constellation-lines {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.constellation-lines polyline {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.3);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.c-star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 4px #fff;
+}
+
+/* Big Dipper Positions (Relative to 200x100 container) */
+.cs1 {
+    left: 20px;
+    top: 40px;
+    width: 3px;
+    height: 3px;
+}
+
+.cs2 {
+    left: 50px;
+    top: 50px;
+    width: 2px;
+    height: 2px;
+}
+
+.cs3 {
+    left: 80px;
+    top: 45px;
+    width: 3px;
+    height: 3px;
+}
+
+.cs4 {
+    left: 110px;
+    top: 55px;
+    width: 3px;
+    height: 3px;
+}
+
+.cs5 {
+    left: 110px;
+    top: 80px;
+    width: 2px;
+    height: 2px;
+}
+
+.cs6 {
+    left: 140px;
+    top: 85px;
+    width: 3px;
+    height: 3px;
+}
+
+.cs7 {
+    left: 140px;
+    top: 60px;
+    width: 3px;
+    height: 3px;
+}
